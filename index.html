@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANSLY Matte Gloss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Tajawal', sans-serif; color: #35263B; background-color: #FFFFFF; }
+    .hero-bg { background: linear-gradient(180deg, #FCE7F3 0%, #FFFFFF 100%); }
+    .btn-primary { background: linear-gradient(135deg, #9B5DE5 0%, #7136B8 100%); }
+    .btn-primary:hover { background: linear-gradient(135deg, #8B4BD6 0%, #5F2A9F 100%); }
+    .soft-shadow { box-shadow: 0 20px 50px -20px rgba(113, 54, 184, 0.16); }
+    .choice-card.active { border-color: #7136B8; background-color: #FCE7F3; color: #7136B8; }
+  </style>
+</head>
+<body class="overflow-x-hidden pb-20 md:pb-0">
+
+  <!-- Top Bar -->
+  <div class="bg-[#7136B8] text-white text-center py-2 px-4 text-xs sm:text-sm font-medium">
+    <div class="max-w-5xl mx-auto flex items-center justify-center gap-2">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      <span>الدفع عند الاستلام — توصيل للمنزل أو المكتب</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#FCE7F3]">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#F9CFE0] to-[#9B5DE5] flex items-center justify-center text-white">
+          <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
+        </div>
+        <span class="font-extrabold text-xl tracking-wide text-[#35263B]">MANSLY</span>
+      </div>
+      <a href="#order-section" class="btn-primary text-white text-sm font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span>اطلبي الآن</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg pt-10 pb-16 md:py-20">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+
+      <!-- Product Photo Container -->
+      <div class="order-1">
+        <div class="relative rounded-3xl overflow-hidden bg-white border border-[#FCE7F3] soft-shadow aspect-square group cursor-pointer" onclick="openLightbox(document.getElementById('main-product-img').src)">
+          <!-- REPLACE product-main.jpg WITH YOUR PRODUCT IMAGE FILE -->
+          <img id="main-product-img" src="product-main.jpg" alt="MANSLY Matte Gloss"
+            class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+            onerror="this.classList.add('hidden'); document.getElementById('img-fallback-main').classList.remove('hidden');" />
+          <div id="img-fallback-main" class="hidden w-full h-full flex flex-col items-center justify-center bg-[#FCE7F3]/50 text-[#7136B8] p-6 text-center gap-3">
+            <i data-lucide="image" class="w-10 h-10 opacity-70"></i>
+            <p class="font-bold text-sm">ضعي صورة المنتج هنا</p>
+            <p class="text-xs opacity-70" dir="ltr">product-main.jpg</p>
+          </div>
+          <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold text-[#7136B8] flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            <span>تكبير الصورة</span>
+          </div>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="grid grid-cols-3 gap-3 mt-4">
+          <button type="button" onclick="swapImage('product-main.jpg')" class="rounded-2xl overflow-hidden border-2 border-[#7136B8] aspect-square bg-[#FCE7F3]/40">
+            <img src="product-main.jpg" alt="MANSLY 1" class="w-full h-full object-cover" onerror="this.style.opacity='0'" />
+          </button>
+          <button type="button" onclick="swapImage('product-2.jpg')" class="rounded-2xl overflow-hidden border-2 border-transparent hover:border-[#9B5DE5] aspect-square bg-[#FCE7F3]/40 transition">
+            <img src="product-2.jpg" alt="MANSLY 2" class="w-full h-full object-cover" onerror="this.style.opacity='0'" />
+          </button>
+          <button type="button" onclick="swapImage('product-3.jpg')" class="rounded-2xl overflow-hidden border-2 border-transparent hover:border-[#9B5DE5] aspect-square bg-[#FCE7F3]/40 transition">
+            <img src="product-3.jpg" alt="MANSLY 3" class="w-full h-full object-cover" onerror="this.style.opacity='0'" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="order-2 space-y-6 text-right">
+        <div class="inline-flex items-center gap-1.5 bg-white text-[#7136B8] border border-[#F9CFE0] px-3.5 py-1.5 rounded-full text-xs font-bold">
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-[#9B5DE5] text-[#9B5DE5]"></i>
+          <span>تصميم كوري</span>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-3xl md:text-5xl font-extrabold text-[#35263B] tracking-tight">MANSLY Matte Gloss</h1>
+          <p class="text-base md:text-lg text-[#35263B]/75">لمسة مخملية مطفية داخل علبة أنيقة بتصميم القلب.</p>
+        </div>
+
+        <!-- Price -->
+        <div class="flex items-baseline gap-2">
+          <span class="text-4xl font-extrabold text-[#7136B8]">1,500</span>
+          <span class="text-lg font-bold text-[#7136B8]">دج</span>
+        </div>
+
+        <!-- Color Selector -->
+        <div class="space-y-2.5">
+          <p class="text-sm font-bold text-[#35263B]">اختاري اللون:</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="selectShade('Red (أحمر)', this)"
+              class="shade-btn choice-card active flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#F9CFE0] bg-white transition">
+              <span class="w-4 h-4 rounded-full bg-[#EF4444] inline-block shadow-sm"></span>
+              <span class="text-sm font-bold">أحمر</span>
+            </button>
+            <button type="button" onclick="selectShade('Green (أخضر)', this)"
+              class="shade-btn choice-card flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#F9CFE0] bg-white transition">
+              <span class="w-4 h-4 rounded-full bg-[#22C55E] inline-block shadow-sm"></span>
+              <span class="text-sm font-bold">أخضر</span>
+            </button>
+            <button type="button" onclick="selectShade('Purple (بنفسجي)', this)"
+              class="shade-btn choice-card flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#F9CFE0] bg-white transition">
+              <span class="w-4 h-4 rounded-full bg-[#9B5DE5] inline-block shadow-sm"></span>
+              <span class="text-sm font-bold">بنفسجي</span>
+            </button>
+            <button type="button" onclick="selectShade('Orange (برتقالي)', this)"
+              class="shade-btn choice-card flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#F9CFE0] bg-white transition">
+              <span class="w-4 h-4 rounded-full bg-[#F97316] inline-block shadow-sm"></span>
+              <span class="text-sm font-bold">برتقالي</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Highlights -->
+        <div class="grid grid-cols-3 gap-3 pt-1">
+          <div class="bg-white rounded-2xl p-3 border border-[#FCE7F3] text-center space-y-1">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#7136B8] mx-auto"></i>
+            <p class="text-xs font-bold">ملمس مخملي</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-[#FCE7F3] text-center space-y-1">
+            <i data-lucide="truck" class="w-4 h-4 text-[#7136B8] mx-auto"></i>
+            <p class="text-xs font-bold">منزل أو مكتب</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-[#FCE7F3] text-center space-y-1">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#7136B8] mx-auto"></i>
+            <p class="text-xs font-bold">دفع عند الاستلام</p>
+          </div>
+        </div>
+
+        <a href="#order-section" class="w-full btn-primary text-white font-bold h-14 rounded-2xl shadow-lg shadow-[#9B5DE5]/25 transition flex items-center justify-center gap-2.5 text-lg">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span>اطلبي الآن</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Section -->
+  <section id="order-section" class="py-14 bg-white">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="bg-white rounded-3xl border border-[#F9CFE0] soft-shadow overflow-hidden">
+        <div class="bg-gradient-to-l from-[#7136B8] to-[#9B5DE5] text-white px-6 py-5 text-center">
+          <h2 class="text-xl md:text-2xl font-extrabold">تأكيد الطلب</h2>
+        </div>
+
+        <form id="order-form" class="p-6 md:p-8 space-y-5">
+          <!-- Summary Bar -->
+          <div class="bg-[#FCE7F3]/50 rounded-2xl p-4 flex items-center justify-between gap-4 border border-[#F9CFE0]">
+            <div>
+              <p class="font-bold text-[#35263B]">MANSLY Matte Gloss</p>
+              <p id="selected-shade-display" class="text-xs font-bold text-[#7136B8] mt-0.5">Red (أحمر)</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="changeQty(-1)" class="w-9 h-9 rounded-xl bg-white border border-[#F9CFE0] flex items-center justify-center hover:bg-[#FCE7F3] transition">
+                <i data-lucide="minus" class="w-4 h-4"></i>
+              </button>
+              <span id="qty-display" class="font-extrabold text-lg w-6 text-center">1</span>
+              <button type="button" onclick="changeQty(1)" class="w-9 h-9 rounded-xl bg-white border border-[#F9CFE0] flex items-center justify-center hover:bg-[#FCE7F3] transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <input type="hidden" id="shade-input" value="Red (أحمر)" />
+          <input type="hidden" id="qty-input" value="1" />
+          <input type="hidden" id="delivery-type-input" value="Home (للمنزل)" />
+
+          <!-- Delivery Type Selector -->
+          <div class="space-y-2">
+            <label class="block text-sm font-bold text-[#35263B]">طريقة التوصيل *</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="delivery-home-btn" onclick="selectDelivery('Home (للمنزل)')"
+                class="choice-card active h-12 rounded-xl border-2 border-[#F9CFE0] bg-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                <i data-lucide="home" class="w-4 h-4"></i>
+                <span>للمنزل</span>
+              </button>
+              <button type="button" id="delivery-office-btn" onclick="selectDelivery('Office (للمكتب)')"
+                class="choice-card h-12 rounded-xl border-2 border-[#F9CFE0] bg-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+                <span>للمكتب</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="customerName" class="block text-sm font-bold text-[#35263B]">الاسم الكامل *</label>
+              <input id="customerName" type="text" required placeholder="سارة بن علي"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 focus:border-[#7136B8] focus:ring-2 focus:ring-[#FCE7F3] outline-none transition" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="phone" class="block text-sm font-bold text-[#35263B]">رقم الهاتف *</label>
+              <input id="phone" type="tel" required placeholder="05 / 06 / 07 ..." dir="ltr"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 focus:border-[#7136B8] focus:ring-2 focus:ring-[#FCE7F3] outline-none transition text-right" />
+              <p id="phone-error" class="hidden text-xs text-red-600 font-medium">أدخلي رقم هاتف صحيح (10 أرقام).</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="wilaya" class="block text-sm font-bold text-[#35263B]">الولاية *</label>
+              <select id="wilaya" required
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 focus:border-[#7136B8] focus:ring-2 focus:ring-[#FCE7F3] outline-none transition bg-white">
+                <option value="">اختر الولاية</option>
+                <option value="16 - Alger">16 - الجزائر</option>
+                <option value="31 - Oran">31 - وهران</option>
+                <option value="25 - Constantine">25 - قسنطينة</option>
+                <option value="19 - Sétif">19 - سطيف</option>
+                <option value="23 - Annaba">23 - عنابة</option>
+                <option value="09 - Blida">09 - البليدة</option>
+                <option value="06 - Béjaïa">06 - بجاية</option>
+                <option value="15 - Tizi Ouzou">15 - تيزي وزو</option>
+                <option value="13 - Tlemcen">13 - تلمسان</option>
+                <option value="05 - Batna">05 - باتنة</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="commune" class="block text-sm font-bold text-[#35263B]">البلدية *</label>
+              <input id="commune" type="text" required placeholder="الشراقة"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 focus:border-[#7136B8] focus:ring-2 focus:ring-[#FCE7F3] outline-none transition" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="address" class="block text-sm font-bold text-[#35263B]">العنوان *</label>
+            <input id="address" type="text" required placeholder="الحي أو اسم مكتب التوصيل"
+              class="w-full h-11 px-4 rounded-xl border border-gray-200 focus:border-[#7136B8] focus:ring-2 focus:ring-[#FCE7F3] outline-none transition" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="notes" class="block text-sm font-bold text-[#35263B]">ملاحظة (اختياري)</label>
+            <input id="notes" type="text" placeholder="ملاحظة خاصة بالتوصيل"
+              class="w-full h-11 px-4 rounded-xl border border-gray-200 focus:border-[#7136B8] focus:ring-2 focus:ring-[#FCE7F3] outline-none transition" />
+          </div>
+
+          <!-- Total -->
+          <div class="border-t border-[#FCE7F3] pt-4 flex items-center justify-between">
+            <span class="font-bold text-[#35263B]">المجموع</span>
+            <span id="total-price" class="text-2xl font-extrabold text-[#7136B8]">1,500 دج</span>
+          </div>
+
+          <button type="submit" id="submit-btn"
+            class="w-full btn-primary text-white font-bold h-14 rounded-2xl shadow-lg shadow-[#9B5DE5]/25 transition flex items-center justify-center gap-2 text-lg">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <span>اطلبي الآن</span>
+          </button>
+        </form>
+
+        <!-- Success Screen -->
+        <div id="success-screen" class="hidden p-10 text-center space-y-4">
+          <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-2xl font-extrabold text-[#35263B]">تم تسجيل طلبك</h3>
+          <p class="text-sm text-[#35263B]/75">رقم الطلب: <span id="confirm-order-id" class="font-bold text-[#7136B8]"></span></p>
+          <button type="button" onclick="resetForm()" class="inline-flex items-center gap-2 bg-[#FCE7F3] text-[#7136B8] font-bold px-6 py-3 rounded-xl hover:bg-[#F9CFE0] transition text-sm">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span>طلب جديد</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer (No Admin Link) -->
+  <footer class="bg-[#35263B] text-white py-8">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F9CFE0] to-[#9B5DE5] flex items-center justify-center">
+          <i data-lucide="heart" class="w-3.5 h-3.5 text-white fill-white"></i>
+        </div>
+        <span class="font-extrabold text-base">MANSLY</span>
+      </div>
+      <div class="flex items-center gap-4 text-white/80">
+        <a href="#" aria-label="Instagram" class="hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+        <a href="#" aria-label="Facebook" class="hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+      </div>
+      <p class="text-xs text-white/60">2026 MANSLY</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-[#FCE7F3] p-3 md:hidden shadow-lg">
+    <a href="#order-section" class="w-full btn-primary text-white font-bold h-12 rounded-xl flex items-center justify-center gap-2 text-sm">
+      <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+      <span>اطلبي الآن — 1,500 دج</span>
+    </a>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeLightbox()">
+    <button type="button" class="absolute top-4 left-4 text-white p-2 rounded-full bg-white/10 hover:bg-white/20">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Preview" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl" />
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmI5sMIYDBvbQTI8MfgrQEPa_BVNeK76uNbAZuSPDO0txlarKH8kapd7em3ClurZ7Z/exec";
+    const UNIT_PRICE = 1500;
+
+    lucide.createIcons();
+
+    function swapImage(src) {
+      const mainImg = document.getElementById('main-product-img');
+      mainImg.classList.remove('hidden');
+      document.getElementById('img-fallback-main').classList.add('hidden');
+      mainImg.src = src;
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    function selectShade(shade, btn) {
+      document.getElementById('shade-input').value = shade;
+      document.getElementById('selected-shade-display').textContent = shade;
+      document.querySelectorAll('.shade-btn').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function selectDelivery(type) {
+      document.getElementById('delivery-type-input').value = type;
+      document.getElementById('delivery-home-btn').classList.toggle('active', type.startsWith('Home'));
+      document.getElementById('delivery-office-btn').classList.toggle('active', type.startsWith('Office'));
+    }
+
+    function changeQty(delta) {
+      const qtyInput = document.getElementById('qty-input');
+      const q = Math.max(1, Math.min(20, parseInt(qtyInput.value, 10) + delta));
+      qtyInput.value = q;
+      document.getElementById('qty-display').textContent = q;
+      document.getElementById('total-price').textContent = (q * UNIT_PRICE).toLocaleString('en-US') + ' دج';
+    }
+
+    document.getElementById('order-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const phoneVal = document.getElementById('phone').value.replace(/\s+/g, '');
+      const phoneError = document.getElementById('phone-error');
+      if (!/^0[567]\d{8}$/.test(phoneVal)) {
+        phoneError.classList.remove('hidden');
+        return;
+      }
+      phoneError.classList.add('hidden');
+
+      const qty = parseInt(document.getElementById('qty-input').value, 10);
+      const order = {
+        id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+        customerName: document.getElementById('customerName').value.trim(),
+        phone: phoneVal,
+        wilaya: document.getElementById('wilaya').value,
+        commune: document.getElementById('commune').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        deliveryType: document.getElementById('delivery-type-input').value,
+        product: 'MANSLY Matte Gloss - ' + document.getElementById('shade-input').value,
+        quantity: qty,
+        totalPrice: qty * UNIT_PRICE,
+        notes: document.getElementById('notes').value.trim(),
+        status: 'New',
+        createdAt: new Date().toISOString()
+      };
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الإرسال...';
+
+      try {
+        if (GOOGLE_SCRIPT_URL) {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'create', order })
+          });
+        }
+        const existing = JSON.parse(localStorage.getItem('mansly_orders') || '[]');
+        existing.unshift(order);
+        localStorage.setItem('mansly_orders', JSON.stringify(existing));
+
+        document.getElementById('confirm-order-id').textContent = order.id;
+        document.getElementById('order-form').classList.add('hidden');
+        document.getElementById('success-screen').classList.remove('hidden');
+      } catch (err) {
+        alert('حدث خطأ، يرجى المحاولة مرة أخرى.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i><span>اطلبي الآن</span>';
+        lucide.createIcons();
+      }
+    });
+
+    function resetForm() {
+      document.getElementById('order-form').reset();
+      document.getElementById('qty-input').value = 1;
+      document.getElementById('qty-display').textContent = '1';
+      document.getElementById('total-price').textContent = '1,500 دج';
+      selectDelivery('Home (للمنزل)');
+      document.getElementById('success-screen').classList.add('hidden');
+      document.getElementById('order-form').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
